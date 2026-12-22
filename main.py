@@ -18,7 +18,7 @@ class MyWindow(QWidget):
 
         self.load_button = QPushButton("Load", self)
         self.load_button.setGeometry(250, 30, 120, 30)
-    
+        self.load_button.clicked.connect(self.load_clicked)
 
         self.first_name_input = QLineEdit(self)
         self.first_name_input.setGeometry(30, 80, 200, 30)
@@ -34,6 +34,21 @@ class MyWindow(QWidget):
 
         self.message_label = QLabel("", self)
         self.message_label.setGeometry(30, 260, 340, 30)
+
+    def load_clicked(self):
+        phone = self.phone_input.text()
+        contact = self.db.get_contact_from_phone(phone)
+        if contact is None:
+            self.message_label.setText("Contact not found")
+            return
+        first_name, last_name, age, phone = contact
+        self.first_name_input.setText(first_name)
+        self.last_name_input.setText(last_name)
+        if age is None:
+            self.age_input.setText("")
+        else:
+            self.age_input.setText(str(age))
+        self.message_label.setText("Contact loaded")
 
 
 if __name__ == "__main__":

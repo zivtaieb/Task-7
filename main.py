@@ -36,6 +36,10 @@ class MyWindow(QWidget):
         self.add_button.setGeometry(30, 210, 120, 30)
         self.add_button.clicked.connect(self.add_clicked)
 
+        self.update_button = QPushButton("Update", self)
+        self.update_button.setGeometry(160, 210, 120, 30)
+        self.update_button.clicked.connect(self.update_clicked)
+
         self.message_label = QLabel("", self)
         self.message_label.setGeometry(30, 260, 340, 30)
 
@@ -75,7 +79,22 @@ class MyWindow(QWidget):
             self.message_label.setText("Contact added")
         else:
             self.message_label.setText("A contact with this phone already exists")
-
+    def update_clicked(self):
+        phone = self.phone_input.text()
+        first_name = self.first_name_input.text()
+        last_name = self.last_name_input.text()
+        if phone == "" or first_name == "" or last_name == "":
+            self.message_label.setText("Phone, first name and last name are required")
+            return
+        try:
+            age = self.get_age()
+        except ValueError:
+            self.message_label.setText("Age must be a number")
+            return
+        if self.db.update_contact(phone, first_name, last_name, age):
+            self.message_label.setText("Contact updated")
+        else:
+            self.message_label.setText("Contact not found")
 
 if __name__ == "__main__":
     app = QApplication()
